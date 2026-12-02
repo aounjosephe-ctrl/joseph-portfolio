@@ -41,7 +41,7 @@ background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop
 
 /* hero */
 .hero{position:relative;height:max(100svh,700px);overflow:hidden}
-.hero .art{position:absolute;inset:0;background:url(img/hero.jpg) center 30%/cover;transform-origin:50% 60%;will-change:transform}
+.hero .art{position:absolute;inset:0;background:url(img/hero.jpg?v=3) center 30%/cover;transform-origin:50% 60%;will-change:transform}
 .hero .copy{position:absolute;left:0;right:0;bottom:clamp(40px,8vh,90px)}
 .hero .copy .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 .avail{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-weight:500;font-size:14px;color:#DDE2EF;margin-bottom:22px}
@@ -229,7 +229,7 @@ if(location.hash==='#mobile'){document.documentElement.classList.add('mv');docum
  <div class="pdots rv"><div id="pdots"></div><span>Hover a project to expand it</span></div>
 </div></section>
 
-<div class="scene about" id="about" style="--img:url(img/about.jpg)"><div class="wrap">
+<div class="scene about" id="about" style="--img:url(img/about.jpg?v=3)"><div class="wrap">
  <span class="tag rv">A LITTLE ABOUT MYSELF</span>
  <h2 class="rv d1">Joseph Aoun</h2>
  <p class="bio rv d2">I am a UX/UI Designer with a background in Digital Media and a passion for creating digital experiences that are both functional and visually appealing. My background in design, marketing and visual storytelling gives me a unique take on every project.</p>
@@ -243,7 +243,7 @@ if(location.hash==='#mobile'){document.documentElement.classList.add('mv');docum
 <section id="cases" style="padding-bottom:20px"><div class="wrap"><div class="rv"><div class="k">Behind the work</div><h2 style="font-size:clamp(40px,4.4vw,64px);letter-spacing:-.03em;margin-top:14px">A closer look at my work.</h2></div></div></section>
 <div id="cs"></div>
 
-<div class="scene contact" id="contact" style="--img:url(img/contact.jpg)"><div class="wrap">
+<div class="scene contact" id="contact" style="--img:url(img/contact.jpg?v=3)"><div class="wrap">
  <h2 class="rv">Let’s talk<em>.</em></h2>
  <p class="msg rv d1">Thank you for checking out my work. Got a great idea? Let's connect and get things done.</p>
  <div class="det rv d2">
@@ -268,17 +268,17 @@ const P=[
 ];
 const arrow='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
 const TY={mymonty:'Fintech app',unblocksaas:'B2B website',vox:'Product website',aurifera:'Investing app',concertbuddy:'Social app'};
-document.getElementById('panels').innerHTML=P.map((p,i)=>`<a class="pn${i?'':' on'}" href="#cs-${p.id}" data-i="${i}" data-id="${p.id}" aria-label="${p.name} case study"><img src="img/art-${p.id}.jpg" alt=""><span class="dim"></span><span class="fade"></span><span class="no">${p.n}</span><span class="vt">${p.name}</span><span class="lo"><span>${TY[p.id]}</span><b class="${p.tag.startsWith('LIVE')?'live':''}">${p.tag.startsWith('LIVE')?'LIVE':'CONCEPT'}</b></span><span class="op"><h3>${p.name}</h3><span class="pill">${p.tag}</span></span><span class="go">${arrow}</span></a>`).join('');
+document.getElementById('panels').innerHTML=P.map((p,i)=>`<a class="pn${i?'':' on'}" href="#cs-${p.id}" data-i="${i}" data-id="${p.id}" aria-label="${p.name} case study"><img src="img/art-${p.id}.jpg?v=3" alt=""><span class="dim"></span><span class="fade"></span><span class="no">${p.n}</span><span class="vt">${p.name}</span><span class="lo"><span>${TY[p.id]}</span><b class="${p.tag.startsWith('LIVE')?'live':''}">${p.tag.startsWith('LIVE')?'LIVE':'CONCEPT'}</b></span><span class="op"><h3>${p.name}</h3><span class="pill">${p.tag}</span></span><span class="go">${arrow}</span></a>`).join('');
 document.getElementById('pdots').innerHTML=P.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('');
 document.getElementById('cs').innerHTML=P.map(p=>`<article class="cs" id="cs-${p.id}"><div class="wrap">
  <div class="top"><div class="rv"><span class="num">${p.n}</span><span class="pill">${p.tag}</span><h3>${p.name}</h3></div>
  <div class="sum rv d1"><p>${p.desc}</p><div class="meta">${p.meta.map(m=>`<div><small>${m[0]}</small><span>${m[1]}</span></div>`).join('')}</div></div></div>
- <div class="plate rv"><img src="img/vis-${p.id}.jpg" alt="${p.name} overview" loading="lazy"></div>
- ${p.brief?`<div class="brief">${p.brief.map((b,i)=>`<div class="rv d${i+1}"><small>${b[0].toUpperCase()}</small><p>${b[1]}</p></div>`).join('')}</div><div class="plate kd rv"><img src="img/kd-${p.id}.jpg" alt="Key design decisions" loading="lazy"></div>
+ <div class="plate rv"><img src="img/vis-${p.id}.jpg?v=3" alt="${p.name} overview" loading="lazy"></div>
+ ${p.brief?`<div class="brief">${p.brief.map((b,i)=>`<div class="rv d${i+1}"><small>${b[0].toUpperCase()}</small><p>${b[1]}</p></div>`).join('')}</div><div class="plate kd rv"><img src="img/kd-${p.id}.jpg?v=3" alt="Key design decisions" loading="lazy"></div>
  <div class="proc rv"><div><small>HOW I WORKED · 2 WEEKS</small><div class="tl"><i class="ln"></i>${[['Research','Days 1–2'],['Structure','Days 3–5'],['Design','Days 6–9'],['Launch','Days 10–14']].map(s=>`<div class="st"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
  <div class="to"><small>TRADE-OFFS</small><p><strong>One CTA</strong> — clearer next step</p><p><strong>Price on the page</strong> — filters low-fit leads</p><p><strong>Mobile CTA first</strong> — founders skim on phones</p></div></div>`:''}
  <div class="shead rv"><h4>Screens</h4><p>${p.scr}</p></div>
- <div class="plate rv"><img src="img/scr-${p.id}.jpg" alt="${p.name} screens" loading="lazy"></div>
+ <div class="plate rv"><img src="img/scr-${p.id}.jpg?v=3" alt="${p.name} screens" loading="lazy"></div>
 </div></article>`).join('');
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
